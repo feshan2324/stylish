@@ -45,4 +45,14 @@ extension ContextExtension on BuildContext {
   /// Returns the [SplashCubit] instance managing splash screen animations
   /// and navigation logic.
   SplashCubit get splashCubit => read<SplashCubit>();
+
+  /// Provides convenient access to the [WelcomeCubit] instance.
+  ///
+  /// This getter is a shorthand for [BlocProvider.of<WelcomeCubit>(context)],
+  /// simplifying access to welcome/onboarding screen state management without
+  /// verbose BLoC provider lookups.
+  ///
+  /// Returns the [WelcomeCubit] instance managing onboarding pages and
+  /// navigation logic.
+  WelcomeCubit get welcomeCubit => read<WelcomeCubit>();
 }

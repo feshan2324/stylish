@@ -2,34 +2,42 @@ import 'package:stylish/core/constants/exports.dart';
 
 /// The root application widget of the Stylish application.
 ///
-/// [MyApp] is a stateless widget that bootstraps the entire Flutter application
+/// [MyApp] is a stateful widget that bootstraps the entire Flutter application
 /// It serves as the foundation for all routing, theming, localization, and
 /// network connectivity management throughout the app.
 ///
 /// **Architecture & Key Components:**
 ///
-/// 1. **Responsive Design Layer ([ScreenUtilInit])**
+/// 1. **Theme Observation ([ThemeObserver] with [WidgetsBindingObserver])**
+///    - Monitors system theme changes in real-time using platform brightness
+///      detection.
+///    - Automatically updates app theme when user changes system dark/light
+///      mode settings.
+///    - Provides detailed logging of theme transitions for debugging.
+///    - Streams theme changes throughout the app for reactive UI updates.
+///
+/// 2. **Responsive Design Layer ([ScreenUtilInit])**
 ///    - Wraps the app to enable responsive UI scaling across different screen
 ///      sizes and orientations using the `flutter_screenutil` package.
 ///    - Ensures widgets scale proportionally based on device dimensions.
 ///
-/// 2. **Dynamic Theme Layer ([ValueListenableBuilder])**
+/// 3. **Dynamic Theme Layer ([ValueListenableBuilder])**
 ///    - Listens to [AppTheme.isDarkMode] ValueNotifier for real-time theme
 ///      switching between light and dark modes.
 ///    - Rebuilds the MaterialApp whenever the theme preference changes,
 ///    allowing seamless theme toggling at runtime without app restart.
 ///
-/// 3. **MaterialApp Configuration ([MaterialApp.router])**
+/// 4. **MaterialApp Configuration ([MaterialApp.router])**
 ///    - Uses router variant for advanced navigation using GoRouter.
 ///    - Configures Material 3 themes (light and dark) via [AppTheme].
 ///    - Sets up localization for English (India) locale with proper Material
 ///      localizations for date/time formatting and text directionality.
 ///
-/// 4. **Navigation Layer ([AppRouter])**
+/// 5. **Navigation Layer ([AppRouter])**
 ///    - Integrates the GoRouter package for declarative, type-safe routing.
 ///    - Provides deep linking support and complex navigation scenarios.
 ///
-/// 5. **Network Monitoring Layer ([BlocListener])**
+/// 6. **Network Monitoring Layer ([BlocListener])**
 ///    - Listens to [NetworkCubit] for connectivity status changes.
 ///    - Displays context-aware SnackBar messages:
 ///      - When disconnected: shows [AppStrings.noInternetMsg] persistently
@@ -63,20 +71,69 @@ import 'package:stylish/core/constants/exports.dart';
 /// - Dark theme: [AppTheme.darkTheme] with Material 3 design system
 /// - Supported locales: English (India) with full Material localizations
 /// - Theme mode: Dynamically switches based on [AppTheme.isDarkMode] state
+/// - System theme tracking: Automatically syncs with device theme changes
 ///
 /// **Notable Features:**
 /// - Centralized SnackBar theme application for consistent transient messages
 /// - Network-aware UI that gracefully handles connectivity loss
 /// - Responsive layout that adapts to any screen size
 /// - Support for real-time theme switching without affecting app state
-class MyApp extends StatelessWidget {
+/// - Automatic system theme synchronization with detailed logging
+class MyApp extends StatefulWidget {
   /// Creates an instance of [MyApp].
   ///
   /// The [key] parameter is optional and defaults to null. It is used by the
   /// Flutter framework to identify widgets when rebuilding the widget tree.
-  /// For stateless widgets like [MyApp], a key is rarely necessary unless the
-  /// widget needs to be explicitly identified in the widget tree.
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+/// Private state class for [MyApp] that handles theme observation.
+///
+/// This state class implements [WidgetsBindingObserver] to monitor system
+/// theme changes and update the app theme accordingly. It manages the
+/// lifecycle of [ThemeObserver] for tracking theme transitions.
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+  /// Theme observer instance for monitoring system theme changes.
+  late final ThemeObserver _themeObserver;
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize theme observer and add this widget as observer
+    _themeObserver = ThemeObserver();
+    _themeObserver.initialize();
+    WidgetsBinding.instance.addObserver(this);
+
+    // Listen to brightness stream and update app theme
+    _themeObserver.brightnessStream.listen((brightness) {
+      // Update app theme when system theme changes
+      final isDark = brightness == Brightness.dark;
+      if (AppTheme.isDarkMode.value != isDark) {
+        AppTheme.isDarkMode.value = isDark;
+        _themeObserver.onThemeApplied(brightness);
+      }
+    });
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    super.didChangePlatformBrightness();
+    // Notify theme observer when platform brightness changes
+    final brightness =
+        WidgetsBinding.instance.platformDispatcher.platformBrightness;
+    _themeObserver.onBrightnessChanged(brightness);
+  }
+
+  @override
+  void dispose() {
+    // Clean up observer and theme observer
+    WidgetsBinding.instance.removeObserver(this);
+    _themeObserver.dispose();
+    super.dispose();
+  }
 
   /// Builds the complete application widget tree with all necessary
   /// configuration.
@@ -146,6 +203,7 @@ class MyApp extends StatelessWidget {
           valueListenable: AppTheme.isDarkMode,
           builder: (context, value, child) {
             return MaterialApp.router(
+              debugShowCheckedModeBanner: false,
               // Localization configuration
               localizationsDelegates: const [
                 GlobalMaterialLocalizations.delegate,
@@ -158,11 +216,7 @@ class MyApp extends StatelessWidget {
               title: AppStrings.appName,
 
               // Light Theme configuration using AppTheme class
-              theme: AppTheme.lightTheme,
-
-              // Dark Theme configuration using AppTheme class
-              darkTheme: AppTheme.darkTheme,
-
+              theme: value ? AppTheme.darkTheme : AppTheme.lightTheme,
               // Theme mode configuration using AppTheme class
               themeMode: value ? ThemeMode.dark : ThemeMode.light,
 

@@ -124,6 +124,9 @@ export 'package:stylish/core/services/injection_container.dart';
 /// light and dark theme definitions for consistent UI styling.
 export 'package:stylish/core/theme/app_theme.dart';
 
+/// Theme observer for monitoring system theme changes and updating app theme.
+export 'package:stylish/core/theme/theme_observer.dart';
+
 /// Typography class defining all text styles and font configurations used
 /// across the application for consistent text hierarchy.
 export 'package:stylish/core/theme/typography.dart';
@@ -138,6 +141,9 @@ export 'package:stylish/modules/onboarding/splash/presentation/cubit/splash_cubi
 /// Splash screen page displayed during app initialization for branding and
 /// loading state indication.
 export 'package:stylish/modules/onboarding/splash/presentation/pages/splash.dart';
+
+/// Onboarding model containing data for onboarding screen content and images.
+export 'package:stylish/modules/onboarding/welcome/data/local/models/onboarding_model.dart';
 
 /// Welcome Cubit for managing welcome screen state and navigation logic.
 export 'package:stylish/modules/onboarding/welcome/presentation/cubit/welcome_cubit.dart';

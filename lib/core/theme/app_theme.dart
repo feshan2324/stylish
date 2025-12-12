@@ -71,6 +71,8 @@ class AppTheme {
     colorScheme: const ColorScheme.light(
       primary: AppColors.primary,
       outline: AppColors.lightGrey,
+      onPrimary: AppColors.greyA0,
+      secondary: AppColors.primaryText,
     ),
 
     scaffoldBackgroundColor: AppColors.secondaryBackground,
@@ -100,11 +102,13 @@ class AppTheme {
     useMaterial3: true,
 
     colorScheme: const ColorScheme.light(
-      primary: AppColors.primary,
-      outline: AppColors.lightGrey,
+      primary: AppColors.primaryDark,
+      outline: AppColors.lightGreyDark,
+      onPrimary: AppColors.greyA0Dark,
+      secondary: AppColors.primaryTextDark,
     ),
 
-    scaffoldBackgroundColor: AppColors.secondaryBackground,
+    scaffoldBackgroundColor: AppColors.secondaryBackgroundDark,
 
     textTheme: AppTypography.textTheme,
 

@@ -45,17 +45,17 @@ class AppStrings {
   /// Detailed description for the first onboarding screen explaining
   /// the product selection experience.
   static const String onboardingSubtitle1 =
-      '''Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit.''';
+      '''Discover new products every day. Choose from top brands, trending items, and everything you love in one place.''';
 
   /// Detailed description for the second onboarding screen explaining
   /// the payment process.
   static const String onboardingSubtitle2 =
-      '''Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit.''';
+      '''Easily complete purchases with secure, one-tap payments. Choose your method, confirm details, and finish checkout in seconds.''';
 
   /// Detailed description for the third onboarding screen explaining
   /// the order delivery process.
   static const String onboardingSubtitle3 =
-      '''Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit.''';
+      '''Follow your order every step of the way. Fast delivery, real-time alerts, and smooth updates until it reaches you.''';
 
   /// Button label to skip the onboarding flow and proceed to main app.
   static const String skip = 'Skip';

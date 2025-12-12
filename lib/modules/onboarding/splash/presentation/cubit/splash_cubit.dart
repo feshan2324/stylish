@@ -95,10 +95,8 @@ class SplashCubit extends Cubit<SplashState> {
       curve: Curves.easeIn,
     );
 
-    // Start all animations simultaneously and await completion
-    await controller.forward();
-
     // Emit state with all animations ready for UI consumption
+    // This must happen BEFORE starting animations so UI can observe them
     emit(
       SplashAnimationReady(
         controller: controller,
@@ -107,6 +105,9 @@ class SplashCubit extends Cubit<SplashState> {
         fade: fade,
       ),
     );
+
+    // Start all animations simultaneously after state is emitted
+    unawaited(controller.forward());
 
     // Start navigation timer after animations are ready
     startNavigation();

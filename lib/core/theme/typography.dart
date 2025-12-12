@@ -83,8 +83,8 @@ class AppTypography {
     /// Semi-bold weight for visual hierarchy within content sections.
     /// Used for subsection titles and card headers.
     headlineMedium: GoogleFonts.montserrat(
-      fontSize: 28,
-      height: 36 / 28,
+      fontSize: 18,
+      height: 22 / 18,
       fontWeight: FontWeight.w600,
     ),
 
@@ -132,9 +132,9 @@ class AppTypography {
     /// Regular weight, commonly used font size for primary body text
     /// providing optimal readability for extended reading.
     bodyLarge: GoogleFonts.montserrat(
-      fontSize: 16,
-      height: 24 / 16,
-      fontWeight: FontWeight.w400,
+      fontSize: 24,
+      height: 29 / 24,
+      fontWeight: FontWeight.w800,
     ),
 
     /// Medium body text (14px) for secondary content and descriptions.
